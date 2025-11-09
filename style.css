@@ -1,0 +1,333 @@
+:root {
+    --primary: #2563eb;
+    --accent: #dc2626;
+    --background: #ffffff;
+    --surface: #f8fafc;
+    --text-primary: #1e293b;
+         /* Light theme colors */
+         --light-primary: #2563eb;
+         --light-accent: #dc2626;
+         --light-background: #ffffff;
+         --light-surface: #f8fafc;
+         --light-text-primary: #1e293b;
+         --light-text-secondary: #64748b;
+         --light-border-color: #e2e8f0;
+
+         /* Dark theme colors */
+         --dark-primary: #3b82f6;
+         --dark-accent: #ef4444;
+         --dark-background: #0f172a;
+         --dark-surface: #1e293b;
+         --dark-text-primary: #f1f5f9;
+         --dark-text-secondary: #94a3b8;
+         --dark-border-color: #334155;
+
+         /* Default to light theme */
+         --primary: var(--light-primary);
+         --accent: var(--light-accent);
+         --background: var(--light-background);
+         --surface: var(--light-surface);
+         --text-primary: var(--light-text-primary);
+         --text-secondary: var(--light-text-secondary);
+         --border-color: var(--light-border-color);
+    
+         --font-body: 'Inter', sans-serif;
+        --background: #0f172a;
+        --surface: #1e293b;
+    /* Dark theme class */
+    body.dark-theme {
+         --primary: var(--dark-primary);
+         --accent: var(--dark-accent);
+         --background: var(--dark-background);
+         --surface: var(--dark-surface);
+         --text-primary: var(--dark-text-primary);
+         --text-secondary: var(--dark-text-secondary);
+         --border-color: var(--dark-border-color);
+    padding: 0;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.title {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    background-color: #22c55e;
+    border-radius: 50%;
+}
+
+/* Table */
+.table-wrap {
+    overflow-x: auto;
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+/* Forms */
+.invoice-form {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+/* Oracle Section */
+.oracle-container {
+    margin-bottom: 20px;
+}
+
+.oracle-input-wrapper {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+/* Forms */
+input {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: var(--background);
+    color: var(--text-primary);
+}
+
+input:focus {
+    border-color: var(--primary);
+    outline: none;
+}
+
+button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.add-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.delete-btn {
+    background: none;
+    color: var(--accent);
+    padding: 4px 8px;
+}
+
+/* Footer */
+.grand-total-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+.total-amount {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.invoice-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Selected row */
+tr.selected {
+    background-color: var(--border-color);
+}
+
+.oracle-response {
+    color: var(--text-secondary);
+    min-height: 50px;
+    line-height: 1.5;
+}
+
+/* --- UI Polish & Responsiveness --- */
+
+/* Shared button styles */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-family: var(--font-headings);
+    cursor: pointer;
+    transition: transform 160ms var(--magnetic-ease), box-shadow 160ms var(--magnetic-ease);
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: linear-gradient(90deg,var(--primary), rgba(255,255,255,0.06)); color: var(--background); }
+.btn-ghost { background: transparent; color: var(--text-primary); border-color: var(--border-color); }
+
+/* Dialog */
+.modal-dialog {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dialog-content {
+    background: var(--surface);
+    padding: 20px;
+    border-radius: 8px;
+    min-width: 300px;
+    border: 1px solid var(--border-color);
+}
+
+.dialog-title {
+    font-size: 18px;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+}
+
+.dialog-body {
+    margin-bottom: 20px;
+}
+
+.dialog-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+/* Form styles */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: var(--background);
+    color: var(--text-primary);
+}
+
+/* Table improvements */
+tbody tr:nth-child(odd) { background: rgba(255,255,255,0.01); }
+thead th.sticky { position: sticky; top: 0; background: transparent; backdrop-filter: blur(6px); z-index: 2; }
+td small { color: var(--text-secondary); display: block; font-size: 0.8rem; }
+
+/* Make the invoice table horizontally scrollable on small screens */
+.table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* Catalog admin mini panel */
+.catalog-admin {
+    margin-top: 18px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.catalog-admin input { padding: 10px 12px; border-radius: 8px; }
+.catalog-list { margin-top: 12px; display:flex; gap:8px; flex-wrap:wrap; }
+.catalog-chip { background: rgba(0,0,0,0.12); border:1px solid var(--border-color); padding:6px 10px; border-radius:999px; font-family:var(--font-mono); font-size:0.9rem; }
+.catalog-chip { display:inline-flex; align-items:center; gap:8px; }
+.catalog-chip:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,0.4); }
+.catalog-delete { background: none; border: none; color: var(--accent); cursor: pointer; font-size: 1rem; padding: 2px 6px; border-radius:4px; }
+.catalog-delete:focus { outline: none; box-shadow: 0 0 0 3px rgba(255,0,110,0.12); }
+
+/* Mobile layout adjustments */
+@media (max-width: 720px) {
+    .container { padding: 16px; margin: 12px; border-radius: 10px; }
+    .title { font-size: 1.6rem; }
+    .invoice-form { grid-template-columns: 1fr; }
+    .add-btn { width: 44px; height:44px; }
+    th, td { padding: 10px; }
+    .grand-total-container { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+
+/* Accessibility: increased touch target sizes for small screens */
+@media (max-width: 480px) {
+    input[type="text"], input[type="number"], .btn { min-height: 44px; }
+    .add-btn { min-width: 56px; min-height: 56px; width:56px; height:56px; font-size:1.3rem }
+    .invoice-form input { width: 100%; }
+}
+
+/* Subtle entrance animation for key panels */
+.container { transform-origin: center; }
+.container.animate-in { animation: floatIn 420ms ease-out both; }
+@keyframes floatIn { from { transform: translateY(6px); opacity: 0 } to { transform: translateY(0); opacity: 1 } } 
+
+.invoice-actions { display:flex; gap:10px; align-items:center; margin-left: auto; justify-content:flex-end; }
+.invoice-actions .btn { padding: 8px 12px; font-size: 0.95rem; }
+
+@media (max-width: 720px) {
+    .grand-total-container { flex-direction: column; align-items: stretch; gap: 12px; }
+    .invoice-actions { justify-content: stretch; gap:8px; flex-wrap:wrap }
+}
+
+

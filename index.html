@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiGestion 3.0</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('sw.js');
+        });
+      }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="title">LiGestion <sup>3.0</sup></h1>
+                <div class="header-actions">
+                    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+                        <svg class="theme-icon sun" viewBox="0 0 24 24" width="24" height="24">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="theme-icon moon" viewBox="0 0 24 24" width="24" height="24">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                    <div class="status-indicator"></div>
+                </div>
+        </header>
+
+        <section class="oracle-container">
+            <div class="oracle-input-wrapper">
+                <input type="text" id="oracle-query" placeholder="Ask Oracle: 'Why were sales slow yesterday?'" />
+                <button id="oracle-ask-btn">Ask</button>
+            </div>
+            <div id="oracle-response" class="oracle-response"></div>
+        </section>
+
+        <main>
+            <div class="invoice-table-container">
+                <div class="table-wrap">
+                    <table id="invoice-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Qty</th>
+                                <th>Price</th>
+                                <th>Total</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- JS will render items here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="invoice-form">
+                <input type="text" id="item-name" list="catalog-list" 
+                    placeholder="Search or Add Product..." />
+                <input type="number" id="item-qty" 
+                    placeholder="1" value="1" min="1" />
+                <input type="number" id="item-price" 
+                    placeholder="0.00" min="0" step="0.01" />
+                <button id="add-item" class="add-btn">+</button>
+            </div>
+            <datalist id="catalog-list"></datalist>
+
+            <!-- Catalog Admin Mini-Panel -->
+            <section class="catalog-admin">
+                <input type="text" id="catalog-name" 
+                    placeholder="Catalog product name" />
+                <input type="number" id="catalog-price" 
+                    placeholder="Price" min="0" step="0.01" />
+                <button id="catalog-add-btn" class="btn btn-primary">Add</button>
+            </section>
+            <div class="catalog-list" id="catalog-chips">
+                <!-- JS will render saved catalog chips here -->
+            </div>
+        </main>
+
+        <footer class="grand-total-container">
+            <h2>Total</h2>
+            <span id="grand-total" class="total-amount">0.00</span>
+            <div class="invoice-actions">
+                <button id="download-invoice" class="btn btn-primary">Print / Save PDF</button>
+                <button id="export-invoice" class="btn btn-ghost">Download Invoice (HTML)</button>
+            </div>
+        </footer>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
